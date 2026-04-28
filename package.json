@@ -1,0 +1,12 @@
+{
+  "name": "rizz-generator",
+  "version": "1.0.0",
+  "description": "Generate rizz lines on demand",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["rizz", "generator", "pickup-lines"],
+  "author": "IN3PIRE",
+  "license": "MIT"
+}
