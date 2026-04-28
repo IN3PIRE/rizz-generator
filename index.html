@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizz Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+
+        .category-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .category-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .generate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .generate-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .rizz-display {
+            background: #f8f9ff;
+            border: 2px dashed #667eea;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rizz-line {
+            font-size: 1.5em;
+            color: #333;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .copy-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .copy-btn.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .copy-btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            display: none;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .api-info {
+            background: #e6fffa;
+            border: 1px solid #81e6d9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 30px;
+            text-align: left;
+        }
+
+        .api-info h3 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+
+        .api-info code {
+            background: #f7fafc;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .rizz-line {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💫 Rizz Generator</h1>
+        <p class="subtitle">Generate charisma on demand</p>
+        
+        <div class="category-selector">
+            <button class="category-btn active" data-category="smooth">Smooth</button>
+            <button class="category-btn" data-category="funny">Funny</button>
+            <button class="category-btn" data-category="bold">Bold</button>
+            <button class="category-btn" data-category="wholesome">Wholesome</button>
+        </div>
+        
+        <button class="generate-btn" onclick="generateRizz()">Generate Rizz ✨</button>
+        
+        <div class="loading" id="loading">Loading...</div>
+        
+        <div class="rizz-display" id="rizzDisplay">
+            <div>
+                <div class="rizz-line" id="rizzLine">Click the button to generate some rizz!</div>
+                <div class="category-tag" id="categoryTag" style="display: none;"></div>
+            </div>
+        </div>
+        
+        <button class="copy-btn" id="copyBtn" onclick="copyRizz()">Copy Line 📋</button>
+        
+        <div class="api-info">
+            <h3>API Usage</h3>
+            <p><strong>Endpoint:</strong> <code>GET /rizz</code></p>
+            <p><strong>Example:</strong> <code>/rizz?category=smooth</code></p>
+            <p><strong>Categories:</strong> smooth, funny, bold, wholesome</p>
+        </div>
+    </div>
+
+    <script>
+        let currentCategory = 'smooth';
+        let currentRizz = '';
+        
+        // Category selection
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                currentCategory = this.dataset.category;
+            });
+        });
+        
+        async function generateRizz() {
+            const loading = document.getElementById('loading');
+            const rizzLine = document.getElementById('rizzLine');
+            const categoryTag = document.getElementById('categoryTag');
+            const copyBtn = document.getElementById('copyBtn');
+            
+            loading.style.display = 'block';
+            rizzLine.textContent = '';
+            categoryTag.style.display = 'none';
+            copyBtn.classList.remove('show');
+            
+            try {
+                const response = await fetch(`/rizz?category=${currentCategory}`);
+                const data = await response.json();
+                
+                currentRizz = data.line;
+                
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    rizzLine.textContent = data.line;
+                    categoryTag.textContent = data.category;
+                    categoryTag.style.display = 'inline-block';
+                    copyBtn.classList.add('show');
+                }, 500);
+                
+            } catch (error) {
+                loading.style.display = 'none';
+                rizzLine.textContent = 'Oops! Something went wrong. Try again!';
+                console.error('Error:', error);
+            }
+        }
+        
+        function copyRizz() {
+            if (currentRizz) {
+                navigator.clipboard.writeText(currentRizz).then(() => {
+                    const copyBtn = document.getElementById('copyBtn');
+                    copyBtn.textContent = 'Copied! ✅';
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy Line 📋';
+                    }, 2000);
+                });
+            }
+        }
+        
+        // Generate on load
+        window.addEventListener('load', () => {
+            // Pre-load with a random line
+            generateRizz();
+        });
+    </script>
+</body>
+</html>
